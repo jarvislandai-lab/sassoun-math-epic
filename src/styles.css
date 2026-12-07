@@ -154,3 +154,43 @@
     color: var(--color-foreground);
   }
 }
+
+@theme inline {
+  --font-display: "Noto Serif Armenian", serif;
+  --font-sans: "Noto Sans Armenian", system-ui, sans-serif;
+  --color-gold: var(--gold);
+  --color-gold-glow: var(--gold-glow);
+  --color-ember: var(--ember);
+  --color-night: var(--night);
+}
+
+:root {
+  --gold: oklch(0.82 0.14 80);
+  --gold-glow: oklch(0.9 0.12 90);
+  --ember: oklch(0.62 0.2 35);
+  --night: oklch(0.14 0.03 265);
+  --gradient-gold: linear-gradient(120deg, var(--gold-glow), var(--gold) 45%, var(--ember));
+  --shadow-gold: 0 0 60px color-mix(in oklab, var(--gold) 35%, transparent);
+}
+
+.slide-content {
+  width: 1920px; height: 1080px; overflow: hidden; position: relative;
+  font-family: var(--font-sans);
+  background: radial-gradient(ellipse at 30% 20%, oklch(0.24 0.06 270), var(--night) 70%);
+  color: oklch(0.96 0.01 85);
+  --slide-title-lg: 112px; --slide-title: 84px; --slide-subtitle: 50px;
+  --slide-body-lg: 40px; --slide-body: 32px; --slide-caption: 24px;
+  --slide-kicker: 22px; --slide-chrome: 20px;
+}
+.slide-title-lg { font-family: var(--font-display); font-size: var(--slide-title-lg); line-height: 1.05; font-weight: 700; }
+.slide-title { font-family: var(--font-display); font-size: var(--slide-title); line-height: 1.1; font-weight: 700; }
+.slide-subtitle { font-size: var(--slide-subtitle); line-height: 1.2; }
+.slide-body-lg { font-size: var(--slide-body-lg); line-height: 1.3; }
+.slide-body { font-size: var(--slide-body); line-height: 1.4; }
+.slide-caption { font-size: var(--slide-caption); line-height: 1.3; }
+.slide-kicker { font-size: var(--slide-kicker); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.slide-chrome { font-size: var(--slide-chrome); white-space: nowrap; }
+.text-gold-gradient { background: var(--gradient-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glass { background: color-mix(in oklab, white 6%, transparent); border: 1px solid color-mix(in oklab, var(--gold) 30%, transparent); backdrop-filter: blur(16px); box-shadow: var(--shadow-gold); }
+
+@page { size: 1920px 1080px; margin: 0; }
