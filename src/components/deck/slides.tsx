@@ -4,6 +4,11 @@ import { Scene3D } from "./Scene3D";
 import david from "@/assets/david.jpg";
 import fortress from "@/assets/fortress.jpg";
 import sword from "@/assets/sword.jpg";
+import sanasar from "@/assets/sanasar.jpg";
+import mher from "@/assets/mher.jpg";
+import davidP from "@/assets/david-portrait.jpg";
+import pokrMher from "@/assets/pokr-mher.jpg";
+import tsovinar from "@/assets/tsovinar.jpg";
 
 const up = (d = 0) => ({ initial: { opacity: 0, y: 40 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.8, ease: [0.2, 0.8, 0.2, 1] as const } });
 
@@ -43,29 +48,60 @@ const S1 = () => (
   </Frame>
 );
 
-const generations = ["Սանասար և Բաղդասար", "Մեծ Մհեր", "Դավիթ", "Փոքր Մհեր"];
-const S2 = () => (
+const generations = [["Սանասար և Բաղդասար", sanasar], ["Մեծ Մհեր", mher], ["Դավիթ", davidP], ["Փոքր Մհեր", pokrMher]] as const;
+
+const heroes = [
+  { name: "Ծովինար", role: "Սանասարի և Բաղդասարի մայրը", img: tsovinar },
+  { name: "Սանասար և Բաղդասար", role: "Սասունի հիմնադիրները", img: sanasar },
+  { name: "Մեծ Մհեր", role: "Առյուծաձև հզոր հերոսը", img: mher },
+  { name: "Սասունցի Դավիթ", role: "Թուր Կեծակիի տերը", img: davidP },
+  { name: "Փոքր Մհեր", role: "Դավթի որդին", img: pokrMher },
+];
+const Heroes = () => (
   <Frame n={2}>
+    <motion.div {...up(0)} className="slide-kicker">Էպոսի հերոսները</motion.div>
+    <motion.h2 {...up(0.15)} className="slide-title mt-4 mb-14">Սասնա ծռերի ընտանիքը</motion.h2>
+    <div className="grid grid-cols-5 gap-8">
+      {heroes.map((h, i) => (
+        <motion.div key={h.name} initial={{ opacity: 0, y: 80, rotateX: 40 }} animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          transition={{ delay: 0.3 + i * 0.2, duration: 0.9 }} whileHover={{ scale: 1.05, y: -10 }}
+          className="glass overflow-hidden rounded-3xl" style={{ transformPerspective: 1200 }}>
+          <img src={h.img} alt={h.name} className="h-[400px] w-full object-cover" />
+          <div className="p-6">
+            <div className="slide-body font-bold text-gold-gradient">{h.name}</div>
+            <div className="slide-caption mt-2 opacity-80">{h.role}</div>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  </Frame>
+);
+const S2 = () => (
+  <Frame n={3}>
     <motion.div {...up(0)} className="slide-kicker">Հաջորդականություններ</motion.div>
-    <motion.h2 {...up(0.15)} className="slide-title mt-4 mb-16">Էպոսի 4 ճյուղը՝ որպես հաջորդականություն</motion.h2>
+    <motion.h2 {...up(0.15)} className="slide-title mt-4 mb-10">Էպոսի 4 ճյուղը՝ որպես հաջորդականություն</motion.h2>
     <div className="flex items-center gap-6">
       {generations.map((g, i) => (
-        <div key={g} className="flex items-center gap-6">
+        <div key={g[0]} className="flex items-center gap-6">
           <motion.div initial={{ opacity: 0, scale: 0.5, rotateY: 90 }} animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-            transition={{ delay: 0.4 + i * 0.3, duration: 0.8 }} className="glass rounded-3xl w-[340px] h-[260px] flex flex-col justify-center items-center text-center p-6">
-            <div className="slide-title text-gold-gradient">a<sub>{i + 1}</sub></div>
-            <div className="slide-body mt-3">{g}</div>
+            transition={{ delay: 0.4 + i * 0.3, duration: 0.8 }} className="glass relative overflow-hidden rounded-3xl w-[340px] h-[420px]">
+            <img src={g[1]} alt={g[0]} className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-linear-to-t from-night via-night/40 to-transparent" />
+            <div className="absolute bottom-0 p-6">
+              <div className="slide-subtitle font-bold text-gold-gradient">a<sub>{i + 1}</sub></div>
+              <div className="slide-body">{g[0]}</div>
+            </div>
           </motion.div>
           {i < 3 && <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.7 + i * 0.3 }} className="h-1 w-12 origin-left bg-gold" />}
         </div>
       ))}
     </div>
-    <motion.p {...up(1.8)} className="slide-body-lg mt-16 max-w-[1300px]">Յուրաքանչյուր սերունդ կախված է նախորդից՝ ինչպես ռեկուրսիվ բանաձևում․ <span className="text-gold">aₙ₊₁ = f(aₙ)</span></motion.p>
+    <motion.p {...up(1.8)} className="slide-body-lg mt-10 max-w-[1300px]">Յուրաքանչյուր սերունդ կախված է նախորդից՝ ինչպես ռեկուրսիվ բանաձևում․ <span className="text-gold">aₙ₊₁ = f(aₙ)</span></motion.p>
   </Frame>
 );
 
 const S3 = () => (
-  <Frame n={3} bg={fortress}>
+  <Frame n={4} bg={fortress}>
     <motion.div {...up(0)} className="slide-kicker">Թվերի խորհուրդը</motion.div>
     <motion.h2 {...up(0.15)} className="slide-title mt-4 mb-14">Էպոսի սիրված թվերը</motion.h2>
     <div className="grid grid-cols-3 gap-10">
@@ -80,7 +116,7 @@ const S3 = () => (
 );
 
 const S4 = () => (
-  <Frame n={4} bg={sword}>
+  <Frame n={5} bg={sword}>
     <motion.div {...up(0)} className="slide-kicker">Ֆիզիկա և հանրահաշիվ</motion.div>
     <motion.h2 {...up(0.15)} className="slide-title mt-4">Թուր Կեծակու թռիչքը՝ պարաբոլ</motion.h2>
     <svg viewBox="0 0 1600 600" className="mt-6 w-[1500px]">
@@ -97,7 +133,7 @@ const S4 = () => (
 );
 
 const S5 = () => (
-  <Frame n={5}>
+  <Frame n={6}>
     <Scene3D variant="sword" className="absolute right-[80px] top-[120px] h-[820px] w-[620px]" />
     <motion.div {...up(0)} className="slide-kicker">Խնդիր</motion.div>
     <motion.h2 {...up(0.15)} className="slide-title mt-4 mb-12 max-w-[1100px]">Քուռկիկ Ջալալին և արագությունը</motion.h2>
@@ -109,7 +145,7 @@ const S5 = () => (
 );
 
 const S6 = () => (
-  <Frame n={6} bg={fortress}>
+  <Frame n={7} bg={fortress}>
     <motion.div {...up(0)} className="slide-kicker">Երկրաչափություն</motion.div>
     <motion.h2 {...up(0.15)} className="slide-title mt-4 mb-10">Սասնա բերդի պարիսպը</motion.h2>
     <div className="grid grid-cols-[600px_1fr] gap-16 items-center">
@@ -128,7 +164,7 @@ const S6 = () => (
 );
 
 const S7 = () => (
-  <Frame n={7}>
+  <Frame n={8}>
     <motion.div {...up(0)} className="slide-kicker">Հավանականություն և խաղերի տեսություն</motion.div>
     <motion.h2 {...up(0.15)} className="slide-title mt-4 mb-14">Դավիթ ընդդեմ Մսրա Մելիքի</motion.h2>
     <div className="grid grid-cols-2 gap-12">
@@ -139,7 +175,7 @@ const S7 = () => (
 );
 
 const S8 = () => (
-  <Frame n={8}>
+  <Frame n={9}>
     <Scene3D variant="rings" className="absolute right-[60px] top-[100px] h-[860px] w-[860px]" />
     <motion.div {...up(0)} className="slide-kicker">Համաչափություն</motion.div>
     <motion.h2 {...up(0.15)} className="slide-title mt-4 mb-12 max-w-[900px]">Հայկական զարդանախշի մաթեմատիկան</motion.h2>
@@ -151,7 +187,7 @@ const S8 = () => (
 );
 
 const S9 = () => (
-  <Frame n={9} bg={david}>
+  <Frame n={10} bg={david}>
     <div className="flex h-full flex-col items-center justify-center text-center">
       <motion.div {...up(0)} className="slide-kicker mb-8">Եզրակացություն</motion.div>
       <motion.h2 {...up(0.2)} className="slide-title-lg text-gold-gradient max-w-[1500px]">Էպոսը պատմում է, մաթեմատիկան՝ բացատրում</motion.h2>
@@ -163,6 +199,7 @@ const S9 = () => (
 
 export const slides = [
   { title: "Սասունցի Դավիթը մաթեմատիկայի մեջ", C: S1 },
+  { title: "Հերոսները", C: Heroes },
   { title: "4 ճյուղ", C: S2 },
   { title: "Թվեր", C: S3 },
   { title: "Թուր Կեծակի", C: S4 },
